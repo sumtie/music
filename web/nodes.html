@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>节点信息配置</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; background: #f4f6f8; }
+  .box { background: #fff; padding: 1.2rem; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  textarea { width: 100%; height: 64px; font-family: monospace; font-size: 13px; border: 1px solid #ddd; border-radius: 4px; padding: 6px; box-sizing: border-box; resize: none; }
+  button { margin-top: 8px; padding: 6px 14px; background: #0066cc; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #0052a3; }
+</style>
+</head>
+<body>
+  <h2>节点订阅信息</h2>
+  <div class="box"><strong>VLESS + WS + TLS</strong><textarea id="vless_ws" readonly></textarea><button onclick="cp('vless_ws', this)">复制链接</button></div>
+  <div class="box"><strong>VMess + WS + TLS</strong><textarea id="vmess_ws" readonly></textarea><button onclick="cp('vmess_ws', this)">复制链接</button></div>
+  <div class="box"><strong>VLESS + XHTTP + TLS</strong><textarea id="vless_xhttp" readonly></textarea><button onclick="cp('vless_xhttp', this)">复制链接</button></div>
+  <div class="box"><strong>全部合并复制</strong><textarea id="all" readonly></textarea><button onclick="cp('all', this)">一键复制全部</button></div>
+
+<script>
+  const uuid = "{{UUID}}";
+  const host = location.hostname === "localhost" ? "{{DOMAIN}}" : location.hostname;
+  const pVlessWs = "{{VLESS_WS_PATH}}";
+  const pVmessWs = "{{VMESS_WS_PATH}}";
+  const pXhttp = "{{VLESS_XHTTP_PATH}}";
+
+  const l1 = `vless://${uuid}@${host}:443?encryption=none&security=tls&sni=${host}&type=ws&host=${host}&path=${encodeURIComponent(pVlessWs)}#Railway-VLESS-WS`;
+  const vmessObj = { v: "2", ps: "Railway-VMess-WS", add: host, port: "443", id: uuid, aid: "0", scy: "auto", net: "ws", type: "none", host: host, path: pVmessWs, tls: "tls", sni: host };
+  const l2 = "vmess://" + btoa(unescape(encodeURIComponent(JSON.stringify(vmessObj))));
+  const l3 = `vless://${uuid}@${host}:443?encryption=none&security=tls&sni=${host}&type=xhttp&host=${host}&path=${encodeURIComponent(pXhttp)}#Railway-VLESS-XHTTP`;
+
+  document.getElementById('vless_ws').value = l1;
+  document.getElementById('vmess_ws').value = l2;
+  document.getElementById('vless_xhttp').value = l3;
+  document.getElementById('all').value = [l1, l2, l3].join('\n');
+
+  function cp(id, btn) {
+    navigator.clipboard.writeText(document.getElementById(id).value);
+    const old = btn.innerText;
+    btn.innerText = "已复制 ✓";
+    setTimeout(() => btn.innerText = old, 1500);
+  }
+</script>
+</body>
+</html>
