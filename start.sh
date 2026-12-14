@@ -51,11 +51,19 @@ cat <<EOF > /app/Caddyfile
     @vless_xhttp path ${VLESS_XHTTP_PATH}*
     reverse_proxy @vless_xhttp h2c://127.0.0.1:10003
 
-    rewrite /uuid /nodes.html
-    root * /app/web
-    file_server
+    handle /${UUID} {
+        rewrite * /nodes.html
+        root * /app/web
+        file_server
+    }
+
+    handle {
+        root * /app/web
+        file_server
+    }
 }
 EOF
+caddy fmt --overwrite /app/Caddyfile
 
 # 3. 注入变量生成节点页面
 sed -e "s|{{UUID}}|${UUID}|g" \
