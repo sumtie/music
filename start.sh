@@ -3,9 +3,9 @@ set -e
 
 PORT=${PORT:-8080}
 UUID=${UUID:-$(xray uuid)}
-VLESS_WS_PATH=${vless_ws_path:-/vless_ws}
-VMESS_WS_PATH=${vmess_ws_path:-/vmess_ws}
-VLESS_XHTTP_PATH=${vless_xhttp_path:-/xhttp}
+VLESS_WS_PATH=${VLESS_WS_PATH:-/vless_ws}
+VMESS_WS_PATH=${VMESS_WS_PATH:-/vmess_ws}
+VLESS_XHTTP_PATH=${VLESS_XHTTP_PATH:-/xhttp}
 DOMAIN=${RAILWAY_PUBLIC_DOMAIN:-example.com}
 
 # 1. 生成 Xray 配置
